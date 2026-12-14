@@ -1,0 +1,14 @@
+{
+  "name": "rockethand-support-bot",
+  "version": "1.0.0",
+  "description": "Telegram-бот технической поддержки RocketHand: ответы на частые вопросы на русском и казахском, передача обращений сотрудникам",
+  "main": "index.js",
+  "private": true,
+  "license": "UNLICENSED",
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "start": "node index.js",
+    "test": "node tests/scenarios.js",
+    "check-kb": "node tools/check-kb.js"
+  }
+}

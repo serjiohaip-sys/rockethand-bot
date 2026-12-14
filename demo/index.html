@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Бот поддержки RocketHand — демо</title>
+<meta name="claude:search" content="Интерактивное демо Telegram-бота технической поддержки: слева экран пользователя с меню, кнопками и ответами на русском и казахском, справа группа поддержки, где сотрудник отвечает на обращения и закрывает их. Похоже на окно Telegram-чата. Чат-бот, симулятор, FAQ-бот.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="demo.css">
+</head>
+<body>
+<header class="band top">
+  <div class="title">
+    <h1>Бот поддержки RocketHand</h1>
+    <p>Попробуйте как пользователь: выберите язык, тему, задайте вопрос своими словами или напишите оператору. Справа — группа поддержки: ответьте на обращение или закройте его.</p>
+  </div>
+  <button id="reset" class="ghost" type="button">Начать заново</button>
+</header>
+<nav class="tabs" role="tablist">
+  <button id="tabUser" role="tab" aria-selected="true" type="button">Пользователь</button>
+  <button id="tabGroup" role="tab" aria-selected="false" type="button">Группа поддержки <span id="badge" hidden></span></button>
+</nav>
+<main class="band stage">
+  <section class="phone" id="paneUser" aria-label="Чат пользователя с ботом">
+    <div class="bar"><div class="ava">RH</div><div><b>RocketHand Поддержка</b><small>бот</small></div></div>
+    <div class="feed" id="userFeed" aria-live="polite"></div>
+    <div class="rkb" id="replyKb"></div>
+    <form class="compose" id="userForm" autocomplete="off">
+      <button type="button" id="attach" class="icon" title="Прикрепить скриншот" aria-label="Прикрепить скриншот">📎</button>
+      <input id="userInput" placeholder="Сообщение…" aria-label="Сообщение боту">
+      <button class="send" aria-label="Отправить">➤</button>
+    </form>
+  </section>
+  <section class="group" id="paneGroup" aria-label="Группа технической поддержки">
+    <div class="bar"><div class="ava g">ТП</div><div><b>Техподдержка RocketHand</b><small>группа сотрудников · вы — оператор Дана</small></div></div>
+    <div class="feed" id="groupFeed" aria-live="polite"><p class="empty" id="groupEmpty">Здесь появятся обращения, которые пользователь отправит оператору.</p></div>
+    <form class="compose" id="groupForm" autocomplete="off">
+      <div class="replying" id="replying" hidden><span id="replyingText"></span><button type="button" id="replyCancel" aria-label="Отменить ответ">✕</button></div>
+      <input id="groupInput" placeholder="Ответ пользователю или /stats, /open" aria-label="Сообщение в группу поддержки">
+      <button class="send" aria-label="Отправить">➤</button>
+    </form>
+  </section>
+</main>
+<footer class="band foot">Демо работает в браузере на том же коде бота и на черновой базе знаний — Telegram не нужен. В настоящем боте те же экраны приходят в Telegram.</footer>
+<div class="toast" id="toast" role="status"></div>
+<script src="bot-bundle.js"></script>
+<script src="demo.js"></script>
+</body>
+</html>

@@ -1,0 +1,16 @@
+[Unit]
+Description=RocketHand: Telegram-бот технической поддержки
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=rhbot
+WorkingDirectory=/opt/rockethand-bot
+EnvironmentFile=/opt/rockethand-bot/.env
+ExecStart=/usr/bin/node index.js
+Restart=always
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
