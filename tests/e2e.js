@@ -53,7 +53,7 @@ const scenarios = [
       await tg.waitFor(c => c.method === 'sendMessage' && c.p.chat_id === 42);
       const ms1 = Date.now() - t0;
       const t1 = Date.now(); tg.push({ callback_query: { id: 'x', from, data: 'L:ru', message: { message_id: 2, chat: { id: 42, type: 'private' } } } });
-      await tg.waitFor(c => c.method === 'editMessageText' && /Главное меню/.test(c.p.text));
+      await tg.waitFor(c => c.method === 'sendMessage' && /Главное меню/.test(c.p.text || ''));
       const ms2 = Date.now() - t1;
       if (Math.max(ms1, ms2) > 5000) throw new Error('дольше 5 с');
       return `ответ за ${ms1} и ${ms2} мс`;

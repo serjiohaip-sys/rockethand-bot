@@ -361,8 +361,10 @@ function createBot({ api, getKb, store, config, log = () => {}, reloadKb }) {
     const [kind, a, b] = data.split(':');
     if (kind === 'L') {
       u.lang = a === 'kk' ? 'kk' : 'ru'; store.save(); await ack(T(u, 'lang_set'));
+      // убираем кнопки у сообщения с выбором, затем по порядку: «Язык: …» (с постоянной кнопкой меню) и новое меню
+      try { await api.call('editMessageReplyMarkup', { chat_id: cq.message.chat.id, message_id: cq.message.message_id, reply_markup: { inline_keyboard: [] } }); } catch (e) { /* уже без кнопок */ }
       await send(u.chatId, T(u, 'lang_set'), { reply_markup: replyKb(u) });
-      return mainMenu(u, cq);
+      return mainMenu(u);
     }
     if (!u.lang) { await ack(); return askLang(u.chatId, u, cq); }
     await ack();
